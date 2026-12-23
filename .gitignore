@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environment
+.venv/
+
+# Test and tool caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Datasets and saved indexes (large; recreate them with the scripts)
+data/
+*.npy
+*.npz
+*.fvecs
+*.ivecs
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

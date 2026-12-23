@@ -46,6 +46,32 @@ metrics.euclidean_batch(q, X)   # shape (1000,)
 metrics.scores(q, X, "euclidean")  # "higher is better" scores, used by the indexes
 ```
 
+## Storing vectors
+
+[`VectorStore`](vectorforge/store.py) holds vectors with unique IDs, a fixed dimension and optional metadata:
+
+```python
+import numpy as np
+from vectorforge.store import VectorStore
+
+store = VectorStore(dim=128)
+
+# one at a time
+store.add("song-1", np.random.rand(128), metadata={"genre": "rock"})
+
+# or in bulk
+ids = [f"song-{i}" for i in range(2, 1002)]
+store.add_batch(ids, np.random.rand(1000, 128))
+
+store.get("song-1")            # the vector
+store.get_metadata("song-1")   # {"genre": "rock"}
+store.delete("song-1")         # marks it as deleted
+len(store)                     # 1000 live vectors
+store.compact()                # reclaims space from deleted rows
+```
+
+Vectors live in one contiguous float32 matrix that doubles its capacity when full. Deletes only mark a row, so row numbers used by the indexes never shift.
+
 ## Running the tests
 
 ```bash
